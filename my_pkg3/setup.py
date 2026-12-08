@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'my_pkg'
+package_name = 'my_pkg3'
 
 setup(
     name=package_name,
@@ -14,7 +14,7 @@ setup(
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='zeinamohamedkassem',
-    maintainer_email='zeinamohamedkassem@todo.todo',
+    maintainer_email='zeinakassem200@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
@@ -24,6 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+           'encoder_imu_tracker3 = my_pkg3.encoder_imu_tracker3:main',
+        'mapping3= my_pkg3.mapping3:main',
         ],
     },
 )
