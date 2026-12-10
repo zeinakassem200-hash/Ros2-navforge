@@ -1,0 +1,26 @@
+most important planners parameters:
+1) tolerance: Distance radius around the clicked 2D Goal Pose that the planner can accept if the exact goal cell sits inside an obstacle or wall. If this is 0.0, clicking slightly too close to a wall makes planning fail immediately. 
+
+2)allow_unknown (true / false): Controls whether the planner can draw a path through unmapped gray cells. Set to true during SLAM exploration so the robot can plan into unexplored areas; set to false on a finished static map so it stays in known free space.
+
+3)use_astar (NavFn): Switches NavFn between Dijkstra (false, guarantees shortest path, explores more cells) and A* (true, faster heuristic search toward the goal). 
+
+4)cost_travel_multiplier (Smac Planners, e.g., 1.0–2.0): Controls how strongly the planner avoids high-cost inflated cells near walls. Higher values keep the path centered down hallways; 0.0 hugs corners tightly.
+
+5)max_planning_time / max_iterations (Smac Planners): Caps how long the planner searches before timing out, preventing CPU spikes on large maps or impossible goals.
+
+6)use_final_approach_orientation (Smac Planners): If false, the planner approaches the goal heading smoothly instead of forcing sharp last-second turns.
+
+7)inflation_radius & cost_scaling_factor (inflation_layer): Control how wide and steep the safety buffer around walls is. 
+
+8)footprint: Defines the physical size of robot
+
+Tested planners: 
+1)NavfnPlanner:
+Uses A* or Dijkstra on a 2D costmap; reliable and simple, though paths can have grid stair-stepping or sharp turns.
+2)SmacPlanner2D: 
+Fast 2D A* planner with cost penalties and optional smoothing; great everyday default for circular robots , a modern upgrade of Navfn.
+3)SmacPlannerHybrid: 
+uses A* hybrid algorithm so paths respect minimum turning radius and orientation , for car-like robots with non circular motion.
+4)ThetaStarPlanner: 
+Uses a modified A* algorithm to perform any-angle path planning using line of sight .Not the best for highly cluttered spaces as it can clip obstacles.
