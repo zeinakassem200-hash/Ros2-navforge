@@ -19,6 +19,7 @@ class EncoderImuTracker(Node):
         super().__init__('encoder_imu_tracker')
         self.left_wheel_joint = 'left_wheel_joint'
         self.right_wheel_joint = 'right_wheel_joint'
+        self.tf_broadcaster = TransformBroadcaster(self)
         self.wheel_radius = 0.1
 
         self.prev_left_pos = None
@@ -125,12 +126,10 @@ class EncoderImuTracker(Node):
         self.vx = vel
         self.vy = 0.0
         self.prev_enc_time = current_time
-        self.tf_broadcaster = TransformBroadcaster(self)
         t = TransformStamped()
         t.header.stamp = self.get_clock().now().to_msg()
         t.header.frame_id = 'odom'
         t.child_frame_id = 'base_link'
-
         t.transform.translation.x = self.x
         t.transform.translation.y = self.y
         t.transform.translation.z = 0.0
@@ -140,7 +139,6 @@ class EncoderImuTracker(Node):
         t.transform.rotation.w = math.cos(self.theta / 2.0)
         self.tf_broadcaster.sendTransform(t)
       
-
     def quaternion_from_yaw(self, theta: float) -> Quaternion:
         q = Quaternion()
         q.x = 0.0

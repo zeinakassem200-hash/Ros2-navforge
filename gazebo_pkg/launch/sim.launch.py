@@ -71,7 +71,7 @@ def generate_launch_description():
         arguments=[
             "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"
               ,
-            "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V",
+            
 
           "/joint_states@sensor_msgs/msg/JointState@gz.msgs.Model"
            ,
@@ -109,7 +109,7 @@ def generate_launch_description():
             spawn_entity_node,
             gz_bridge_node,
             encoder_imu_node,
-            mapping_node ,
+            
             
         ]
     )
